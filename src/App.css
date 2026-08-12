@@ -1,0 +1,542 @@
+/* ============================================
+   RENK DEĞİŞKENLERİ - ROTAMARINE
+   Turuncu + Siyah + Beyaz
+   ============================================ */
+
+:root {
+  /* Marka Renkleri */
+  --brand-orange: #E67E22;
+  --brand-orange-light: #F39C12;
+  --brand-orange-dark: #D35400;
+  --brand-black: #1A1A1A;
+  --brand-white: #FFFFFF;
+  --brand-gray: #F5F7FA;
+  --brand-dark-gray: #4A4A4A;
+}
+
+/* ============================================
+   NAVBAR - BEYAZ ZEMİN TURUNCU VURGULAR
+   ============================================ */
+
+/* Navbar ana konteyner */
+.navbar {
+  background: var(--brand-white) !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  border-bottom: 3px solid var(--brand-orange);
+  padding: 12px 0;
+}
+
+/* Marka / Logo */
+.navbar .navbar-brand {
+  color: var(--brand-black) !important;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.navbar .navbar-brand .brand-highlight {
+  color: var(--brand-orange);
+}
+
+/* Navbar linkleri */
+.navbar .nav-link {
+  color: var(--brand-black) !important;
+  font-weight: 500;
+  transition: color 0.2s ease, border-bottom 0.2s ease;
+  padding: 8px 0;
+  margin: 0 12px;
+  border-bottom: 3px solid transparent;
+  position: relative;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--brand-orange) !important;
+  border-bottom-color: var(--brand-orange);
+}
+
+/* Aktif link */
+.navbar .nav-link.active {
+  color: var(--brand-orange) !important;
+  border-bottom-color: var(--brand-orange);
+}
+
+/* Dropdown Menü - Beyaz Zemin */
+.navbar .dropdown-menu {
+  background: var(--brand-white) !important;
+  border: none !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+  border-top: 3px solid var(--brand-orange);
+  border-radius: 0 0 12px 12px !important;
+  padding: 8px 0 !important;
+  min-width: 220px;
+}
+
+.navbar .dropdown-item {
+  color: var(--brand-black) !important;
+  padding: 10px 24px !important;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar .dropdown-item:hover {
+  background: #FFF3E0 !important; /* Açık turuncu ton */
+  color: var(--brand-orange) !important;
+}
+
+/* Dropdown bölücü */
+.navbar .dropdown-divider {
+  border-color: #f0f0f0 !important;
+  margin: 6px 16px !important;
+}
+
+/* Dropdown ok ikonu - Turuncu */
+.navbar .dropdown-toggle::after {
+  color: var(--brand-orange);
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.navbar .dropdown:hover .dropdown-toggle::after {
+  transform: rotate(180deg);
+}
+
+/* Sepet İkonu */
+.navbar .cart-icon {
+  color: var(--brand-black) !important;
+  transition: color 0.2s ease;
+  padding: 4px 8px !important;
+}
+
+.navbar .cart-icon:hover {
+  color: var(--brand-orange) !important;
+}
+
+.navbar .cart-badge {
+  background: var(--brand-orange) !important;
+  color: var(--brand-white) !important;
+  border: 2px solid var(--brand-white);
+}
+
+/* Mobil Toggle Butonu - Turuncu */
+.navbar-toggler {
+  border-color: var(--brand-orange) !important;
+  padding: 6px 10px;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.25) !important;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23E67E22' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* ============================================
+   DİĞER BİLEŞENLER - TURUNCU VURGULAR
+   ============================================ */
+
+/* Butonlar */
+.btn-primary {
+  background: var(--brand-orange) !important;
+  border-color: var(--brand-orange) !important;
+  color: var(--brand-white) !important;
+  font-weight: 600;
+  padding: 10px 28px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--brand-orange-dark) !important;
+  border-color: var(--brand-orange-dark) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(230, 126, 34, 0.30);
+}
+
+.btn-outline-primary {
+  color: var(--brand-orange) !important;
+  border-color: var(--brand-orange) !important;
+}
+
+.btn-outline-primary:hover {
+  background: var(--brand-orange) !important;
+  color: var(--brand-white) !important;
+  box-shadow: 0 6px 20px rgba(230, 126, 34, 0.25);
+}
+
+/* Başlıklar */
+h1, h2, h3, h4, h5 {
+  color: var(--brand-black);
+  font-weight: 700;
+}
+
+h1 .highlight, h2 .highlight {
+  color: var(--brand-orange);
+}
+
+/* Fiyat Etiketleri */
+.price-tag {
+  color: var(--brand-orange);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+/* Öne Çıkan Ürünler Bölümü */
+.section-featured {
+  background: var(--brand-gray);
+}
+
+.section-featured .section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--brand-orange);
+  margin: 12px auto 0;
+  border-radius: 4px;
+}
+
+/* Footer - Siyah Zemin */
+/* ============================================
+   FOOTER - SİYAH ZEMİN BEYAZ METİN
+   ============================================ */
+
+footer {
+  background: var(--brand-black) !important; /* #1A1A1A */
+  color: #ffffff !important; /* Beyaz metin */
+  padding: 40px 0 20px;
+  border-top: 4px solid var(--brand-orange);
+}
+
+footer h5 {
+  color: #ffffff !important;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+footer p,
+footer span,
+footer li {
+  color: rgba(255, 255, 255, 0.80) !important; /* Açık beyaz/gri */
+  line-height: 1.8;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.75) !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: var(--brand-orange) !important;
+  text-decoration: underline;
+}
+
+footer .list-unstyled li {
+  margin-bottom: 6px;
+}
+
+footer hr {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  margin: 24px 0;
+}
+
+footer .text-muted {
+  color: rgba(255, 255, 255, 0.50) !important;
+}
+
+/* Sosyal Medya İkonları */
+footer .social-icons a {
+  color: rgba(255, 255, 255, 0.70) !important;
+  font-size: 1.5rem;
+  margin-right: 16px;
+  transition: all 0.2s ease;
+}
+
+footer .social-icons a:hover {
+  color: var(--brand-orange) !important;
+  transform: translateY(-3px);
+}
+
+/* Ürün Kartları */
+.product-card {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: var(--brand-white);
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brand-orange);
+  box-shadow: 0 8px 32px rgba(230, 126, 34, 0.10);
+}
+
+.product-card .card-img-top {
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.product-card:hover .card-img-top {
+  border-bottom-color: var(--brand-orange);
+}
+
+/* Hero Slider Butonları */
+.hero-slider .btn-light {
+  background: var(--brand-white) !important;
+  color: var(--brand-orange) !important;
+  font-weight: 600;
+  border: 2px solid var(--brand-white);
+}
+
+.hero-slider .btn-light:hover {
+  background: var(--brand-orange) !important;
+  color: var(--brand-white) !important;
+  border-color: var(--brand-orange);
+}
+
+/* ============================================
+   NAVBAR DROPDOWN HOVER DESTEĞİ
+   ============================================ */
+
+@media (min-width: 992px) {
+  .navbar-nav .dropdown:hover .dropdown-menu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin-top: 0 !important;
+    animation: dropdownSlide 0.25s ease;
+  }
+
+  .navbar-nav .dropdown .dropdown-menu {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    margin-top: 8px !important;
+  }
+
+  @keyframes dropdownSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+/* ============================================
+   TAM EKRAN (FULL-WIDTH) DÜZELTMESİ
+   ============================================ */
+
+/* Tüm Container'ları tam ekran yap */
+.container,
+.container-fluid,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl {
+  max-width: 100% !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+
+/* Mobilde padding'i azalt */
+@media (max-width: 768px) {
+  .container,
+  .container-fluid,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-xxl {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* Navbar içindeki container'ı özel olarak düzelt */
+.navbar .container,
+.navbar .container-fluid {
+  max-width: 100% !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+
+/* Footer içindeki container'ı düzelt */
+footer .container,
+footer .container-fluid {
+  max-width: 100% !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+/* ============================================
+   MOBİL UYUMLULUK İYİLEŞTİRMELERİ
+   ============================================ */
+
+/* Tüm dokunma hedefleri (buton, link) için minimum tıklama alanı */
+button,
+a,
+.nav-link,
+.dropdown-item,
+.btn {
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+
+/* Küçük ekranlarda font boyutları */
+@media (max-width: 576px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 28px !important;
+  }
+  h2 {
+    font-size: 22px !important;
+  }
+  h3 {
+    font-size: 18px !important;
+  }
+  h4 {
+    font-size: 16px !important;
+  }
+  h5 {
+    font-size: 14px !important;
+  }
+
+  /* Navbar - Mobil */
+  .navbar-brand {
+    font-size: 20px !important;
+  }
+  .navbar .nav-link {
+    font-size: 16px !important;
+    padding: 12px 0 !important;
+    margin: 0 4px !important;
+  }
+
+  /* Ürün Kartları - Mobilde 1 veya 2 kolon */
+  .product-card .card-title {
+    font-size: 14px !important;
+  }
+  .product-card .price-tag {
+    font-size: 16px !important;
+  }
+  .product-card .btn {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+  }
+
+  /* Footer - Mobil */
+  footer {
+    padding: 24px 16px 16px !important;
+    text-align: center;
+  }
+  footer .social-icons a {
+    font-size: 28px !important;
+    margin: 0 12px !important;
+  }
+
+  /* WhatsApp Float Butonu */
+  .whatsapp-float {
+    bottom: 16px !important;
+    right: 16px !important;
+    padding: 14px !important;
+    border-radius: 50% !important;
+    width: 56px !important;
+    height: 56px !important;
+    justify-content: center !important;
+  }
+  .whatsapp-float span {
+    display: none !important;
+  }
+  .whatsapp-float svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+/* Tablet (576px - 768px) */
+@media (min-width: 577px) and (max-width: 768px) {
+  .product-card .card-title {
+    font-size: 15px !important;
+  }
+  .product-card .price-tag {
+    font-size: 17px !important;
+  }
+
+  .hero-slider .carousel-item h1 {
+    font-size: 32px !important;
+  }
+  .hero-slider .carousel-item .lead {
+    font-size: 18px !important;
+  }
+}
+
+/* Küçük ekranlarda padding ayarları */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  section {
+    padding: 30px 16px !important;
+  }
+
+  .hero-slider .carousel-item > div {
+    padding: 30px 16px !important;
+    min-height: 320px !important;
+  }
+
+  /* Hizmet kartları - mobilde alt alta */
+  .home-services .card {
+    margin-bottom: 16px;
+  }
+}
+
+/* Çok küçük ekranlar (320px - 400px) */
+@media (max-width: 400px) {
+  .navbar-brand {
+    font-size: 18px !important;
+  }
+  .navbar .nav-link {
+    font-size: 14px !important;
+    padding: 10px 0 !important;
+  }
+
+  .hero-slider .carousel-item h1 {
+    font-size: 22px !important;
+  }
+  .hero-slider .carousel-item .lead {
+    font-size: 14px !important;
+  }
+  .hero-slider .carousel-item .btn {
+    font-size: 13px !important;
+    padding: 8px 16px !important;
+  }
+
+  .product-card .card-title {
+    font-size: 13px !important;
+  }
+  .product-card .price-tag {
+    font-size: 14px !important;
+  }
+
+  .whatsapp-float {
+    width: 48px !important;
+    height: 48px !important;
+    bottom: 12px !important;
+    right: 12px !important;
+    padding: 12px !important;
+  }
+  .whatsapp-float svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
