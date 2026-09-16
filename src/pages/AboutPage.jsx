@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Container, Row, Col } from 'react-bootstrap';
+import { Row, Col } from 'react-bootstrap';
 import { FaShip, FaAnchor, FaMapMarkedAlt } from 'react-icons/fa';
 
 function AboutPage() {
@@ -7,37 +7,36 @@ function AboutPage() {
     <>
       <Helmet>
         <title>Hakkımızda | RotaMarine</title>
-        <meta name="description" content="RotaMarine olarak denizcilik ekipmanları ve elektronik ürünleri konusunda uzman kadromuzla hizmet veriyoruz. Lowrance, Garmin, Humminbird yetkili satıcısı." />
+        <meta
+          name="description"
+          content="RotaMarine olarak deniz elektroniği ve navigasyon ekipmanları konusunda uzman kadromuzla hizmet veriyoruz."
+        />
         <meta property="og:title" content="Hakkımızda | RotaMarine" />
-        <meta property="og:description" content="Denizcilik ekipmanları ve elektronik ürünleri konusunda uzman kadro." />
+        <meta property="og:description" content="Deniz elektroniği ve navigasyon ekipmanları konusunda uzman kadro." />
         <link rel="canonical" href="https://rotamarine.net/hakkimizda" />
       </Helmet>
 
-      <section className="py-5" style={{ padding: '40px 40px' }}>
-        <Container fluid>
-          <Row className="justify-content-center">
-            <Col lg={10}>
-              <h2 className="text-center mb-5">Hakkımızda</h2>
-              <Row className="g-4">
-                <Col md={4} className="text-center">
-                  <FaShip size={48} className="text-primary mb-3" style={{ color: '#E67E22' }} />
-                  <h5>Denizcilikte Uzman</h5>
-                  <p>Yılların deneyimi ile denizcilik ekipmanları ve elektronik ürünleri konusunda uzman kadro.</p>
-                </Col>
-                <Col md={4} className="text-center">
-                  <FaAnchor size={48} className="text-primary mb-3" style={{ color: '#E67E22' }} />
-                  <h5>Kaliteli Ürünler</h5>
-                  <p>Lowrance, Garmin, Humminbird gibi dünya markalarının yetkili satıcısı ve destek noktası.</p>
-                </Col>
-                <Col md={4} className="text-center">
-                  <FaMapMarkedAlt size={48} className="text-primary mb-3" style={{ color: '#E67E22' }} />
-                  <h5>Geniş Ürün Yelpazesi</h5>
-                  <p>Balık buluculardan çapalara, navigasyon cihazlarından güvenlik ekipmanlarına geniş ürün gamı.</p>
-                </Col>
-              </Row>
+      <section className="page-section">
+        <div className="section-inner">
+          <h1 className="page-title text-center">Hakkımızda</h1>
+          <Row className="g-4 justify-content-center about-cards">
+            <Col md={4} className="text-center">
+              <FaShip size={44} className="about-icon" />
+              <h5>Denizcilikte Uzman</h5>
+              <p>Yılların deneyimi ile deniz elektroniği ve navigasyon ekipmanları konusunda uzman kadro.</p>
+            </Col>
+            <Col md={4} className="text-center">
+              <FaAnchor size={44} className="about-icon" />
+              <h5>Kaliteli Ürünler</h5>
+              <p>Garmin, Furuno, Simrad, Raymarine gibi dünya markalarının yetkili satıcısı ve destek noktası.</p>
+            </Col>
+            <Col md={4} className="text-center">
+              <FaMapMarkedAlt size={44} className="about-icon" />
+              <h5>Geniş Ürün Yelpazesi</h5>
+              <p>Radardan balık buluculara, GPS chartplotterdan AIS transponderlere geniş ürün gamı.</p>
             </Col>
           </Row>
-        </Container>
+        </div>
       </section>
     </>
   );

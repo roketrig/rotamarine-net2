@@ -1,49 +1,100 @@
-import { Navbar, Nav, NavDropdown, Badge } from 'react-bootstrap';
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { FaShip, FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp, FaBars, FaTimes, FaChevronDown } from 'react-icons/fa';
+import Logo from './Logo';
+import { categories } from '../data/categories';
+import { CategoryIcon } from '../utils/categoryIcons';
+import { siteInfo, whatsappLink } from '../data/site';
 
 function AppNavbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileCatsOpen, setMobileCatsOpen] = useState(false);
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileCatsOpen(false);
+  };
+
   return (
-    <>
-      {/* Üst Bilgi Çubuğu */}
-      <div className="bg-dark text-white py-2 d-none d-md-block" style={{ padding: '8px 40px', width: '100%' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-          <div style={{ display: 'flex', gap: '24px' }}>
-            <span><FaPhone className="me-2" style={{ color: '#E67E22' }} />+90 (533) 215 09 15</span>
-            <span><FaEnvelope className="me-2" style={{ color: '#E67E22' }} />info@rotamarine.net</span>
+    <header className="site-navbar">
+      <div className="site-navbar-inner">
+        <Link to="/" className="site-navbar-brand" onClick={closeMobile}>
+          <Logo size={42} />
+        </Link>
+
+        <nav className={`site-nav ${mobileOpen ? 'open' : ''}`}>
+          <NavLink to="/" end className="site-nav-link" onClick={closeMobile}>
+            Ana Sayfa
+          </NavLink>
+
+          <div className="site-nav-dropdown">
+            <button type="button" className="site-nav-link site-nav-dropdown-toggle">
+              Kategoriler <FaChevronDown size={11} />
+            </button>
+            <div className="mega-menu">
+              <div className="mega-menu-grid">
+                {categories.map((cat) => (
+                  <Link key={cat.slug} to={`/kategori/${cat.slug}`} className="mega-menu-item" onClick={closeMobile}>
+                    <CategoryIcon name={cat.icon} className="mega-menu-icon" />
+                    <span>{cat.name}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+            {/* Mobil için açılır liste */}
+            <button
+              type="button"
+              className="site-nav-link mobile-only site-nav-dropdown-toggle-mobile"
+              onClick={() => setMobileCatsOpen((v) => !v)}
+            >
+              Kategoriler <FaChevronDown size={11} className={mobileCatsOpen ? 'rotated' : ''} />
+            </button>
+            {mobileCatsOpen && (
+              <div className="mega-menu-mobile">
+                {categories.map((cat) => (
+                  <Link key={cat.slug} to={`/kategori/${cat.slug}`} className="mega-menu-item" onClick={closeMobile}>
+                    <CategoryIcon name={cat.icon} className="mega-menu-icon" />
+                    <span>{cat.name}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
-          <div>
-            <span><FaMapMarkerAlt className="me-2" style={{ color: '#E67E22' }} />İstanbul, Türkiye</span>
-          </div>
+
+          <NavLink to="/urunler" className="site-nav-link" onClick={closeMobile}>
+            Ürünler
+          </NavLink>
+          <NavLink to="/hakkimizda" className="site-nav-link" onClick={closeMobile}>
+            Hakkımızda
+          </NavLink>
+          <NavLink to="/iletisim" className="site-nav-link" onClick={closeMobile}>
+            İletişim
+          </NavLink>
+          <NavLink to="/banka-bilgileri" className="site-nav-link mobile-only" onClick={closeMobile}>
+            Banka Bilgileri
+          </NavLink>
+        </nav>
+
+        <div className="site-navbar-actions">
+          <a
+            href={whatsappLink('Merhaba, RotaMarine ürünleri hakkında bilgi almak istiyorum.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp-nav d-none d-sm-inline-flex"
+          >
+            <FaWhatsapp /> {siteInfo.phoneDisplay}
+          </a>
+          <button
+            type="button"
+            className="mobile-toggle"
+            aria-label="Menüyü aç/kapat"
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? <FaTimes /> : <FaBars />}
+          </button>
         </div>
       </div>
-
-      {/* Ana Navbar */}
-      <Navbar expand="lg" className="bg-white shadow-sm py-3" sticky="top" style={{ padding: '12px 40px', width: '100%' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-          <Navbar.Brand as={Link} to="/" className="fw-bold fs-3" style={{ flexShrink: 0 }}>
-            <FaShip className="me-2" style={{ color: '#E67E22' }} />
-            <span className="brand-highlight">Rota</span>Marine
-          </Navbar.Brand>
-
-          <Navbar.Toggle aria-controls="navbar-nav" />
-
-          <Navbar.Collapse
-            id="navbar-nav"
-            style={{
-              flexGrow: 1,
-              maxHeight: '80vh',
-              overflowY: 'auto',
-              padding: '10px 0'
-            }}
-          >
-            <Nav className="ms-auto align-items-lg-center gap-2">
-              {/* ... mevcut nav linkleri ... */}
-            </Nav>
-          </Navbar.Collapse>
-        </div>
-      </Navbar>
-    </>
+    </header>
   );
 }
 

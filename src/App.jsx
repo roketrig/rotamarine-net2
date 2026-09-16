@@ -1,5 +1,7 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import './App.css';
+import TopBar from './components/TopBar';
 import AppNavbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -8,11 +10,22 @@ import ProductsPage from './pages/ProductsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import BankInfoPage from './pages/BankInfoPage';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="d-flex flex-column min-vh-100">
+        <TopBar />
         <AppNavbar />
         <main className="flex-grow-1">
           <Routes>
@@ -21,7 +34,7 @@ function App() {
             <Route path="/urun/:id" element={<ProductDetailPage />} />
             <Route path="/hakkimizda" element={<AboutPage />} />
             <Route path="/iletisim" element={<ContactPage />} />
-            {/* Kategori sayfaları için dinamik route örneği */}
+            <Route path="/banka-bilgileri" element={<BankInfoPage />} />
             <Route path="/kategori/:category" element={<ProductsPage />} />
           </Routes>
         </main>
