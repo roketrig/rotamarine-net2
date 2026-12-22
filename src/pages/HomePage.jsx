@@ -2,6 +2,8 @@ import { Helmet } from 'react-helmet-async';
 import HeroSlider from '../components/HeroSlider';
 import CategoryGrid from '../components/CategoryGrid';
 import ProductSlider from '../components/ProductSlider';
+import BrandShowcase from '../components/BrandShowcase';
+import ValueStrip from '../components/ValueStrip';
 import BrandsSlider from '../components/BrandsSlider';
 
 function HomePage() {
@@ -27,6 +29,8 @@ function HomePage() {
       <HeroSlider />
       <CategoryGrid />
       <ProductSlider />
+      <BrandShowcase limit={6} />
+      <ValueStrip />
       <BrandsSlider />
     </>
   );

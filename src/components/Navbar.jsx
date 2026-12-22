@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FaWhatsapp, FaBars, FaTimes, FaChevronDown } from 'react-icons/fa';
 import Logo from './Logo';
-import { categories } from '../data/categories';
+import { visibleCategories as categories } from '../data/products';
 import { CategoryIcon } from '../utils/categoryIcons';
 import { siteInfo, whatsappLink } from '../data/site';
 
@@ -19,7 +19,7 @@ function AppNavbar() {
     <header className="site-navbar">
       <div className="site-navbar-inner">
         <Link to="/" className="site-navbar-brand" onClick={closeMobile}>
-          <Logo size={42} />
+          <Logo size={42} light />
         </Link>
 
         <nav className={`site-nav ${mobileOpen ? 'open' : ''}`}>
@@ -63,6 +63,9 @@ function AppNavbar() {
 
           <NavLink to="/urunler" className="site-nav-link" onClick={closeMobile}>
             Ürünler
+          </NavLink>
+          <NavLink to="/markalar" className="site-nav-link" onClick={closeMobile}>
+            Markalar
           </NavLink>
           <NavLink to="/hakkimizda" className="site-nav-link" onClick={closeMobile}>
             Hakkımızda

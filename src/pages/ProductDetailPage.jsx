@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { FaWhatsapp, FaArrowLeft } from 'react-icons/fa';
@@ -7,6 +8,7 @@ import { productWhatsappLink } from '../data/site';
 function ProductDetailPage() {
   const { id } = useParams();
   const product = getProductById(id);
+  const [active, setActive] = useState(0);
 
   if (!product) {
     return (
@@ -44,7 +46,16 @@ function ProductDetailPage() {
 
           <div className="product-detail">
             <div className="product-detail-media">
-              <img src={product.images?.[0]} alt={product.name} />
+              <img src={product.images?.[active] || product.images?.[0]} alt={product.name} />
+              {product.images?.length > 1 && (
+                <div className="product-detail-thumbs">
+                  {product.images.map((src, i) => (
+                    <button type="button" key={src} className={i === active ? 'active' : ''} onClick={() => setActive(i)}>
+                      <img src={src} alt="" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="product-detail-info">
               <span className="product-card-brand">{product.brand}</span>

@@ -14,6 +14,12 @@ export const categories = [
   { slug: 'gps-gyro-compass', name: 'GPS Gyro Compass', icon: 'FaLocationArrow' },
   { slug: 'nmea-bufferlar', name: 'NMEA Bufferlar', icon: 'FaExchangeAlt' },
   { slug: 'multiplexerler', name: 'Multipleksörler', icon: 'FaNetworkWired' },
+  // Dağıtımcı katalogundan gelen ek kategoriler: içi boşsa sitede otomatik gizlenir.
+  { slug: 'iletisim-ekipmanlari', name: 'Haberleşme Ekipmanları', icon: 'FaHeadset', extra: true },
+  { slug: 'kameralar', name: 'Kameralar ve Termal', icon: 'FaVideo', extra: true },
+  { slug: 'gostergeler-sensorler', name: 'Göstergeler ve Sensörler', icon: 'FaTachometerAlt', extra: true },
+  { slug: 'kontrol-sistemleri', name: 'Kontrol ve Anahtarlama', icon: 'FaSlidersH', extra: true },
+  { slug: 'ticari-denizcilik', name: 'Ticari Denizcilik / GMDSS', icon: 'FaAnchor', extra: true },
 ];
 
 export const categoryBySlug = (slug) => categories.find((c) => c.slug === slug);

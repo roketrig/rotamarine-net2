@@ -11,6 +11,7 @@ import ProductDetailPage from './pages/ProductDetailPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import BankInfoPage from './pages/BankInfoPage';
+import BrandsPage from './pages/BrandsPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -35,6 +36,7 @@ function App() {
             <Route path="/hakkimizda" element={<AboutPage />} />
             <Route path="/iletisim" element={<ContactPage />} />
             <Route path="/banka-bilgileri" element={<BankInfoPage />} />
+            <Route path="/markalar" element={<BrandsPage />} />
             <Route path="/kategori/:category" element={<ProductsPage />} />
           </Routes>
         </main>

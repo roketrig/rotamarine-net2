@@ -13,6 +13,11 @@ import {
   FaLocationArrow,
   FaExchangeAlt,
   FaNetworkWired,
+  FaHeadset,
+  FaVideo,
+  FaTachometerAlt,
+  FaSlidersH,
+  FaAnchor,
 } from 'react-icons/fa';
 
 export const categoryIconMap = {
@@ -30,6 +35,11 @@ export const categoryIconMap = {
   FaLocationArrow,
   FaExchangeAlt,
   FaNetworkWired,
+  FaHeadset,
+  FaVideo,
+  FaTachometerAlt,
+  FaSlidersH,
+  FaAnchor,
 };
 
 export function CategoryIcon({ name, ...props }) {

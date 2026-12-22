@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FaInstagram, FaFacebook, FaYoutube, FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
 import Logo from './Logo';
-import { categories } from '../data/categories';
+import { visibleCategories as categories } from '../data/products';
 import { siteInfo, whatsappLink } from '../data/site';
 
 function Footer() {
@@ -37,6 +37,7 @@ function Footer() {
           <ul>
             <li><Link to="/">Ana Sayfa</Link></li>
             <li><Link to="/urunler">Tüm Ürünler</Link></li>
+            <li><Link to="/markalar">Markalar</Link></li>
             <li><Link to="/hakkimizda">Hakkımızda</Link></li>
             <li><Link to="/iletisim">İletişim</Link></li>
             <li><Link to="/banka-bilgileri">Banka Bilgileri</Link></li>

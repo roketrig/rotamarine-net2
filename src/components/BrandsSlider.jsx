@@ -7,14 +7,15 @@ function BrandsSlider() {
     <section className="brands-section">
       <div className="section-inner">
         <div className="section-heading">
-          <h2>Yetkili Satıcısı Olduğumuz Markalar</h2>
+          <span className="section-eyebrow">İş Ortaklarımız</span>
+          <h2>Birlikte Çalıştığımız Markalar</h2>
         </div>
       </div>
       <div className="marquee marquee-reverse">
         <div className="marquee-track marquee-track-brands">
           {track.map((brand, i) => (
-            <div className="brand-badge" key={`${brand}-${i}`}>
-              {brand}
+            <div className="brand-badge" key={`${brand.name}-${i}`} title={brand.name}>
+              {brand.logo ? <img src={brand.logo} alt={brand.name} loading="lazy" /> : <span>{brand.name}</span>}
             </div>
           ))}
         </div>

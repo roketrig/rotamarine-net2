@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { categories } from '../data/categories';
+import { visibleCategories as categories, getProductsByCategory } from '../data/products';
 import { CategoryIcon } from '../utils/categoryIcons';
 
 function CategoryGrid() {
@@ -17,6 +17,7 @@ function CategoryGrid() {
                 <CategoryIcon name={cat.icon} />
               </span>
               <span className="category-tile-name">{cat.name}</span>
+              <span className="category-tile-count">{getProductsByCategory(cat.slug).length} ürün</span>
             </Link>
           ))}
         </div>

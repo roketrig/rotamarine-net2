@@ -28,7 +28,7 @@ function AboutPage() {
             <Col md={4} className="text-center">
               <FaAnchor size={44} className="about-icon" />
               <h5>Kaliteli Ürünler</h5>
-              <p>Garmin, Furuno, Simrad, Raymarine gibi dünya markalarının yetkili satıcısı ve destek noktası.</p>
+              <p>Garmin, Furuno, Simrad, Raymarine gibi dünya markalarının ürünleri ve destek noktası.</p>
             </Col>
             <Col md={4} className="text-center">
               <FaMapMarkedAlt size={44} className="about-icon" />
